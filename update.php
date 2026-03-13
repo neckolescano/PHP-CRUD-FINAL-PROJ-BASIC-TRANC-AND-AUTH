@@ -15,6 +15,10 @@ $name=$_POST['student_name'];
 $course=$_POST['course'];
 $year=$_POST['year_level'];
 
+if(!validatePositiveNumber($year)){
+    die("Invalid Year Level. It must be a positive number.");
+}
+
 $sql="UPDATE enrollments
 SET student_name=:name, course=:course, year_level=:year
 WHERE id=:id";
@@ -54,7 +58,7 @@ redirectPage("read.php");
 <input type="text" name="course" value="<?= $data['course']?>">
 
 <label>Year Level</label>
-<input type="number" name="year_level" value="<?= $data['year_level']?>">
+<input type="number" name="year_level" required min="1" value="<?= $data['year_level']?>">
 
 <button type="submit">Update</button>
 
